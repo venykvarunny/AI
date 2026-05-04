@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Code Analyser</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon">⚡</span>
+                <h1>Multi-Agent Code Analyser</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="new-task">
+                    <span class="icon">⊕</span> New Task
+                </button>
+                <button class="nav-item" data-tab="history">
+                    <span class="icon">🕔</span> History
+                </button>
+            </nav>
+            <div class="history-list" id="historyList">
+                <!-- History items will be injected here -->
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="status-badge" id="appStatus">
+                    <span class="status-dot"></span> System Online
+                </div>
+                <div class="user-profile">
+                    Dev Mode
+                </div>
+            </header>
+
+            <section class="tab-content" id="newTaskTab">
+                <div class="welcome-header">
+                    <h2>Multi-Agent Code Analyser</h2>
+                    <p>Paste your input and the agents will run internally (Code Review → API Doc Gen → Bug Triage).</p>
+                </div>
+
+                <div class="task-form-card">
+                    <div class="form-group mt-large">
+                        <label for="taskContent">Input Content (Source Code / Bug Report)</label>
+                        <textarea id="taskContent" placeholder="Paste your code or error logs here..." spellcheck="false"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskContext">Extra Context (GitHub Repo URL / Context)</label>
+                        <input type="text" id="taskContext" placeholder="e.g. https://github.com/tiangolo/fastapi or 'Internal staging API'">
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="runBtn" class="primary-btn">Initialize Agents</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tab-content hidden" id="resultTab">
+                <div class="result-header">
+                    <button class="back-btn" id="backToNew">&larr; New Task</button>
+                    <h2 id="resultTitle">Orchestration Results</h2>
+                </div>
+
+                <div class="result-grid">
+                    <div class="result-main">
+                        <div class="card result-card">
+                            <div class="card-header">
+                                <h3>Final Output</h3>
+                                <button class="copy-btn" id="copyResult">Copy MD</button>
+                            </div>
+                            <div class="markdown-preview" id="finalResultContent">
+                                <!-- Markdown content here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="app.js?v=2"></script>
+</body>
+</html>
